@@ -1,0 +1,24 @@
+{
+  "spec": {
+    "name": "institution-wise",
+    "split_by": "institution",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "institution",
+    "crosses": [],
+    "summary": "partitions share nothing; evaluation sees unseen institutions"
+  },
+  "cohort_name": "TCGA/RCC-101",
+  "cohort_hash": "b7040aaa0c30858c",
+  "created": "2026-08-30T07:53:15",
+  "rows": 330,
+  "bags": 330,
+  "slides": 330
+}

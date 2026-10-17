@@ -1,0 +1,45 @@
+{
+  "spec": {
+    "name": "slide-wise",
+    "split_by": "slide",
+    "k_folds": 5,
+    "seed": 42,
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "held_out_scanner": null,
+    "min_bag_tiles": 8
+  },
+  "summary": "slides are disjoint, but a slide's four other scans are the same section",
+  "crosses": [
+    "sample",
+    "scanner"
+  ],
+  "cohort_name": "CanineSCC",
+  "created": "2026-09-18T14:02:53",
+  "bags": 220,
+  "slides": 220,
+  "samples": 44,
+  "folds": 5,
+  "test_bags": 44,
+  "leakage": {
+    "slide": {
+      "dev_test": 0,
+      "train_val_mean": 0.0,
+      "train_val_max": 0,
+      "expected": false
+    },
+    "sample": {
+      "dev_test": 33,
+      "train_val_mean": 26.4,
+      "train_val_max": 27,
+      "expected": true
+    },
+    "scanner": {
+      "dev_test": 5,
+      "train_val_mean": 5.0,
+      "train_val_max": 5,
+      "expected": true
+    }
+  },
+  "violations": []
+}

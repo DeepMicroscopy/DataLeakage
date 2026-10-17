@@ -1,0 +1,26 @@
+{
+  "spec": {
+    "name": "patient-wise",
+    "split_by": "patient",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "patient",
+    "crosses": [
+      "institution"
+    ],
+    "summary": "partitions are patient-disjoint but still share institutions"
+  },
+  "cohort_name": "TCGA/NSCLC",
+  "cohort_hash": "7c11668ca69d26b4",
+  "created": "2026-08-19T13:46:29",
+  "rows": 893,
+  "bags": 893,
+  "slides": 893
+}

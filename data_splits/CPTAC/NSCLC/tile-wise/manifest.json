@@ -1,0 +1,29 @@
+{
+  "spec": {
+    "name": "tile-wise",
+    "split_by": "tile",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "tile",
+    "crosses": [
+      "tile",
+      "slide",
+      "patient",
+      "institution"
+    ],
+    "summary": "one slide is shattered into pseudo-bags, one per partition"
+  },
+  "cohort_name": "CPTAC",
+  "cohort_hash": "f581b1395c88db32",
+  "created": "2026-09-13T08:41:25",
+  "rows": 8052,
+  "bags": 8052,
+  "slides": 1342
+}

@@ -1,0 +1,373 @@
+dataset:
+  root: ./data
+  cohort: TCGA/NSCLC
+
+output:
+  root: ./output
+  splits: ./data_splits
+
+preprocessing:
+  cache_dir: ./preprocessed
+
+  tiling:
+    patch_size: 256
+    target_mpp: 0.5
+    tissue_threshold: 0.5
+    thumbnail_max: 2048
+    median_kernel: 7
+    close_kernel: 4
+    min_area_frac: 0.0005
+    hole_area_frac: 0.0005
+    pen_filter: true
+    qc_overlays: true
+
+    tissue: null
+    specimen: null
+
+  features:
+    # resnet50 (2048-d) | resnet50_trunc (1024-d, CLAM-style)
+    # uni (1024-d, ViT-L/16 pathology FM) | kimianet (1024-d, DenseNet-121 on TCGA)
+    encoder: resnet50_trunc
+    weights: ''
+    weights_dir: ./checkpoints/encoders
+    input_size: 224
+    dtype: float32
+
+    batch_size: 256
+    num_workers: 8
+    device: cuda
+    amp: false
+
+splits:
+  k_folds: 5
+  seed: 42
+
+  stratify_by: project_id
+  label_by: project_id
+
+  test_fraction: 0.2
+  test_seed: 1234
+  min_bag_tiles: 64
+
+  institution_lookup: TCGA/tissue_source_site.tsv
+
+  labels:
+    NLST: output/analysis/nlst/labels.csv
+
+  experiments:
+    - name: tile-wise
+      split_by: tile
+    - name: slide-wise
+      split_by: slide
+    - name: patient-wise
+      split_by: patient
+    - name: institution-wise
+      split_by: institution
+
+
+midog:
+  cohort: MIDOG2021
+  zenodo_record: '4643381'
+
+  tiling:
+    patch_size: 512
+    stride: 512
+    min_box_visibility: 0.5
+    keep_empty: true
+
+  splits:
+    k_folds: 5
+    seed: 42
+    test_fraction: 0.2
+    test_seed: 1234
+
+    experiments:
+      - name: tile-wise
+        split_by: tile
+      - name: case-wise
+        split_by: case
+      - name: scanner-wise
+        split_by: scanner
+        held_out_scanner: aperio_cs2
+
+  detector:
+    split: case-wise         # tile-wise | case-wise | scanner-wise
+    seed: 42
+
+    data:
+      negative_ratio: 3.0
+      augment: true
+      colour_jitter: 0.15
+
+    loader:
+      batch_size: 8
+      num_workers: 8
+      pin_memory: true
+      persistent_workers: true
+
+    model:
+      num_classes: 3         # 0 unused, 1 mitotic figure, 2 hard negative
+      pretrained: true
+      trainable_layers: 5
+      score_thresh: 0.05
+      nms_thresh: 0.4
+      detections_per_img: 300
+      topk_candidates: 1000
+
+
+scc:
+  cohort: CanineSCC
+  zenodo_record: '7418555'
+
+  splits:
+    k_folds: 5
+    seed: 42
+    test_fraction: 0.2
+    test_seed: 1234
+    min_bag_tiles: 8
+
+    experiments:
+      - name: tile-wise
+        split_by: tile
+      - name: slide-wise
+        split_by: slide
+      - name: sample-wise
+        split_by: sample
+      - name: scanner-wise
+        split_by: scanner
+        held_out_scanner: gt450
+
+  tiling:
+    patch_size: 256
+    stride: 256
+    target_mpp: 0.5
+    tissue_threshold: 0.1
+    label_threshold: 0.0
+    keep_empty: false
+    flush_border: false
+
+  segmenter:
+    split: sample-wise      # tile-wise | slide-wise | sample-wise | scanner-wise
+    seed: 42
+
+    data:
+      augment: true
+      min_label_frac: 0.0
+      oversample_foreground: 0.33
+      iterations_per_epoch: 250
+
+    loader:
+      batch_size: 8
+      num_workers: 8
+      pin_memory: true
+      persistent_workers: true
+
+
+plotting:
+  figure_size: [ 16, 10 ]
+  font_size: 11
+  dpi: 300
+  style: whitegrid
+
+
+results:
+  encoders:
+    TCGA/NSCLC: [ resnet50_trunc, uni, kimianet ]
+    TCGA/RCC-101: [ resnet50_trunc, uni, kimianet ]
+    CPTAC/NSCLC: [ resnet50_trunc, uni, kimianet ]
+    CPTAC/CCRCC: [ resnet50_trunc, uni, kimianet ]
+
+
+mil:
+  cohort: TCGA/NSCLC
+  encoder: resnet50_trunc
+  split: patient-wise       # tile-wise | slide-wise | patient-wise | institution-wise
+  seed: 42
+
+  bags:
+    max_tiles: null
+    random_subsample: true
+
+  loader:
+    batch_size: 1
+    pooled_batch_size: 64
+    num_workers: 8
+    pin_memory: true
+    persistent_workers: true
+
+
+mil_mlp:
+  device: cuda
+  model_name: mil_mlp_v1
+
+  model:
+    hidden_dims: [ 512 ]
+    dropout: 0.25
+    layer_norm: true
+
+  class_weighting: true
+
+  num_epochs: 50
+
+  optimizer:
+    type: adamw
+    lr: 0.0003
+    weight_decay: 0.01
+
+  scheduler:
+    type: cosine         # cosine | reduce_lr_on_plateau
+    factor: 0.5
+    patience: 5
+    min_lr: 0.00001
+
+  early_stopping:
+    enabled: true
+    patience: 10
+    warmup_epochs: 3
+
+  checkpointing:
+    monitor: auroc       # loss | acc | balanced_acc | auroc | f1
+    mode: max
+    save_best: true
+    save_last: true
+    save_interval: 1
+    keep_last_n: 3
+
+  trainer:
+    checkpoint_dir: ./checkpoints
+    gradient_clip_max_norm: 1.0
+    max_consecutive_nan_batches: 10
+    log_interval: 100
+    save_interval: 1
+
+
+scc_unet:
+  device: cuda
+  model_name: nnunet_v2
+  amp: true
+  class_weighting: false
+
+  planner:
+    vram_target_gb: 8
+    base_num_features: 32
+    max_features: 512
+    deep_supervision: true
+    dropout: 0.0
+    batch_size_override: 0
+    patch_size_override: []
+
+  loss:
+    weight_ce: 1.0
+    weight_dice: 1.0
+    batch_dice: true
+
+  inference:
+    tile_step_size: 0.5
+    use_gaussian: true
+    use_mirroring: true
+    postprocessing: true
+
+  num_epochs: 1000
+
+  optimizer:
+    type: sgd        # sgd | adamw | adam
+    lr: 0.01
+    weight_decay: 0.00003
+    momentum: 0.99
+
+  scheduler:
+    type: poly       # poly | cosine | reduce_lr_on_plateau
+    factor: 0.5
+    patience: 5
+    min_lr: 0.0
+
+  early_stopping:
+    enabled: false
+    patience: 12
+    warmup_epochs: 5
+
+  checkpointing:
+    monitor: ema_fg_dice    # loss | dice | iou | pixel_acc | ema_fg_dice
+    mode: max
+    save_best: true
+    save_last: true
+    save_interval: 50
+    keep_last_n: 2
+
+  trainer:
+    checkpoint_dir: ./checkpoints
+    gradient_clip_max_norm: 12.0
+    max_consecutive_nan_batches: 10
+    log_interval: 50
+    save_interval: 50
+
+
+midog_retinanet:
+  device: cuda
+  model_name: retinanet_r18_v1
+  amp: false
+  match_radius: 25
+
+  num_epochs: 40
+
+  optimizer:
+    type: adamw
+    lr: 0.0001
+    weight_decay: 0.0001
+
+  scheduler:
+    type: cosine        # cosine | reduce_lr_on_plateau
+    factor: 0.5
+    patience: 5
+    min_lr: 0.000001
+
+  early_stopping:
+    enabled: true
+    patience: 10
+    warmup_epochs: 3
+
+  checkpointing:
+    monitor: f1       # loss | f1 | precision | recall | ap | best_f1
+    mode: max
+    save_best: true
+    save_last: true
+    save_interval: 1
+    keep_last_n: 3
+
+  trainer:
+    checkpoint_dir: ./checkpoints
+    gradient_clip_max_norm: 1.0
+    max_consecutive_nan_batches: 10
+    log_interval: 50
+    save_interval: 1
+
+
+webapp:
+  host: 127.0.0.1
+  port: 5001
+  threads: 12
+  reader: auto
+  strict_readonly: false
+  dev_origin: http://127.0.0.1:5173
+
+  index:
+    cache_file: ./cache/webapp/slide_index.json
+    auto_rebuild: true
+
+  tiles:
+    tile_size: 256
+    overlap: 0
+    format: jpeg
+    quality: 80
+    memory_cache_mb: 256
+    disk_cache: true
+    disk_cache_gb: 2.0
+    prewarm_levels: 11
+
+  slides:
+    max_open: 8
+    handles_per_slide: 3
+
+  thumbnails:
+    size: 512
+    quality: 85

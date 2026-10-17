@@ -1,0 +1,27 @@
+{
+  "spec": {
+    "name": "slide-wise",
+    "split_by": "slide",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "slide",
+    "crosses": [
+      "patient",
+      "institution"
+    ],
+    "summary": "a patient's other slides land on the far side of the boundary"
+  },
+  "cohort_name": "CPTAC",
+  "cohort_hash": "f581b1395c88db32",
+  "created": "2026-09-13T08:41:25",
+  "rows": 1342,
+  "bags": 1342,
+  "slides": 1342
+}

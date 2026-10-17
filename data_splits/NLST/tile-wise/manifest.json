@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "name": "tile-wise",
+    "split_by": "tile",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "label",
+    "label_by": "label",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "tile",
+    "crosses": [
+      "tile",
+      "slide",
+      "patient",
+      "institution"
+    ],
+    "summary": "one slide is shattered into pseudo-bags, one per partition"
+  },
+  "cohort_name": "NLST",
+  "cohort_hash": "8e23882e05d71a3e",
+  "created": "2026-09-27T11:30:08",
+  "rows": 4632,
+  "bags": 4632,
+  "slides": 772
+}

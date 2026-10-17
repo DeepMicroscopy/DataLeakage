@@ -1,0 +1,125 @@
+tss_code	institution	study
+KL	MSKCC	TCGA-KICH
+KM	NCI Urologic Oncology Branch	TCGA-KICH
+KN	Harvard	TCGA-KICH
+KO	MD Anderson Cancer Center	TCGA-KICH
+NP	International Genomics Consortium	TCGA-KICH
+UW	University of North Carolina	TCGA-KICH
+3Z	Mary Bird Perkins Cancer Center - Our Lady of the Lake	TCGA-KIRC
+6D	University of Oklahoma HSC	TCGA-KIRC
+A3	International Genomics Consortium	TCGA-KIRC
+AK	Fox Chase Cancer Center	TCGA-KIRC
+AS	St. Joseph's Medical Center (MD)	TCGA-KIRC
+B0	University of Pittsburgh	TCGA-KIRC
+B2	Christiana Healthcare	TCGA-KIRC
+B4	Cureline	TCGA-KIRC
+B8	University of North Carolina	TCGA-KIRC
+BP	MSKCC	TCGA-KIRC
+CJ	MD Anderson Cancer Center	TCGA-KIRC
+CZ	Harvard	TCGA-KIRC
+DV	NCI Urologic Oncology Branch	TCGA-KIRC
+EU	CHI-Penrose Colorado	TCGA-KIRC
+G6	Roswell Park	TCGA-KIRC
+GK	ABS - IUPUI	TCGA-KIRC
+MM	BLN - Baylor	TCGA-KIRC
+T7	Molecular Response	TCGA-KIRC
+2K	Greenville Health System	TCGA-KIRP
+2Z	Moffitt Cancer Center	TCGA-KIRP
+4A	Mary Bird Perkins Cancer Center - Our Lady of the Lake	TCGA-KIRP
+5P	University Hospital Erlangen	TCGA-KIRP
+A4	International Genomics Consortium	TCGA-KIRP
+AL	Fox Chase Cancer Center	TCGA-KIRP
+AT	St. Joseph's Medical Center (MD)	TCGA-KIRP
+B1	University of Pittsburgh	TCGA-KIRP
+B3	Christiana Healthcare	TCGA-KIRP
+B9	University of North Carolina	TCGA-KIRP
+BQ	MSKCC	TCGA-KIRP
+DW	NCI Urologic Oncology Branch	TCGA-KIRP
+EV	CHI-Penrose Colorado	TCGA-KIRP
+F9	Asterand	TCGA-KIRP
+G7	Roswell Park	TCGA-KIRP
+GL	ABS - IUPUI	TCGA-KIRP
+HE	Ontario Institute for Cancer Research (OICR)	TCGA-KIRP
+IA	Cleveland Clinic	TCGA-KIRP
+IZ	ABS - Lahey Clinic	TCGA-KIRP
+J7	ILSBio	TCGA-KIRP
+KV	Hartford	TCGA-KIRP
+MH	BLN - Baylor	TCGA-KIRP
+O9	Saint Mary's Health Care	TCGA-KIRP
+P4	MD Anderson Cancer Center	TCGA-KIRP
+PJ	Gundersen Lutheran	TCGA-KIRP
+Q2	University of Oklahoma HSC	TCGA-KIRP
+SX	Mayo Clinic Arizona	TCGA-KIRP
+UZ	University of California San Francisco	TCGA-KIRP
+V9	Medical College of Georgia	TCGA-KIRP
+WN	University of Kansas	TCGA-KIRP
+Y8	Spectrum Health	TCGA-KIRP
+05	Indivumed	TCGA-LUAD
+17	Washington University	TCGA-LUAD
+35	Cureline	TCGA-LUAD
+38	University of North Carolina	TCGA-LUAD
+44	Christiana Healthcare	TCGA-LUAD
+49	Johns Hopkins	TCGA-LUAD
+4B	Mary Bird Perkins Cancer Center - Our Lady of the Lake	TCGA-LUAD
+50	University of Pittsburgh	TCGA-LUAD
+53	University of Miami	TCGA-LUAD
+55	International Genomics Consortium	TCGA-LUAD
+62	Thoraxklinik at University Hospital Heidelberg	TCGA-LUAD
+64	Fox Chase Cancer Center	TCGA-LUAD
+67	St. Joseph's Medical Center (MD)	TCGA-LUAD
+69	Washington University - Cleveland Clinic	TCGA-LUAD
+71	ILSBio	TCGA-LUAD
+73	Roswell Park	TCGA-LUAD
+75	Ontario Institute for Cancer Research (OICR)	TCGA-LUAD
+78	Prince Charles Hospital	TCGA-LUAD
+80	Ontario Institute for Cancer Research (OICR)/Ottawa	TCGA-LUAD
+83	CHI-Penrose Colorado	TCGA-LUAD
+86	Asterand	TCGA-LUAD
+91	ABS - IUPUI	TCGA-LUAD
+93	Washington University - St. Louis	TCGA-LUAD
+95	Washington University - Emory	TCGA-LUAD
+97	Washington University - NYU	TCGA-LUAD
+99	Washington University - Alabama	TCGA-LUAD
+J2	ABS - Lahey Clinic	TCGA-LUAD
+L4	Gundersen Lutheran Health System	TCGA-LUAD
+L9	Candler	TCGA-LUAD
+MN	BLN - Baylor	TCGA-LUAD
+MP	Washington University - Mayo Clinic	TCGA-LUAD
+NJ	Washington University - Rush University	TCGA-LUAD
+O1	Washington University - CALGB	TCGA-LUAD
+S2	Albert Einstein Medical Center	TCGA-LUAD
+18	Princess Margaret Hospital (Canada)	TCGA-LUSC
+21	Fox Chase Cancer Center	TCGA-LUSC
+22	Mayo Clinic - Rochester	TCGA-LUSC
+33	Johns Hopkins	TCGA-LUSC
+34	University of Pittsburgh	TCGA-LUSC
+37	Cureline	TCGA-LUSC
+39	MSKCC	TCGA-LUSC
+43	Christiana Healthcare	TCGA-LUSC
+46	St. Joseph's Medical Center (MD)	TCGA-LUSC
+51	University of North Carolina	TCGA-LUSC
+52	University of Miami	TCGA-LUSC
+56	International Genomics Consortium	TCGA-LUSC
+58	Thoraxklinik at University Hospital Heidelberg	TCGA-LUSC
+60	Roswell Park	TCGA-LUSC
+63	Ontario Institute for Cancer Research (OICR)	TCGA-LUSC
+66	Indivumed	TCGA-LUSC
+68	Washington University - Cleveland Clinic	TCGA-LUSC
+6A	University of Kansas	TCGA-LUSC
+70	ILSBio	TCGA-LUSC
+77	Prince Charles Hospital	TCGA-LUSC
+79	Ontario Institute for Cancer Research (OICR)/Ottawa	TCGA-LUSC
+85	Asterand	TCGA-LUSC
+90	ABS - IUPUI	TCGA-LUSC
+92	Washington University - St. Louis	TCGA-LUSC
+94	Washington University - Emory	TCGA-LUSC
+96	Washington University - NYU	TCGA-LUSC
+98	Washington University - Alabama	TCGA-LUSC
+J1	ABS - Lahey Clinic	TCGA-LUSC
+L3	Gundersen Lutheran Health System	TCGA-LUSC
+LA	Candler	TCGA-LUSC
+MF	University of Minnesota	TCGA-LUSC
+NC	Washington University - CHUV	TCGA-LUSC
+NK	Washington University - Rush University	TCGA-LUSC
+O2	Washington University - CALGB	TCGA-LUSC
+XC	Albert Einstein Medical Center	TCGA-LUSC

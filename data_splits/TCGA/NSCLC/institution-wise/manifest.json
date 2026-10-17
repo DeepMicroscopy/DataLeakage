@@ -1,0 +1,25 @@
+{
+  "spec": {
+    "name": "institution-wise",
+    "split_by": "institution",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "label_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "institution",
+    "crosses": [],
+    "summary": "partitions share nothing; evaluation sees unseen institutions"
+  },
+  "cohort_name": "TCGA/NSCLC",
+  "cohort_hash": "7c11668ca69d26b4",
+  "created": "2026-09-27T07:46:03",
+  "rows": 893,
+  "bags": 893,
+  "slides": 893
+}
