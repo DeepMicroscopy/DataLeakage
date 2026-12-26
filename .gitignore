@@ -1,0 +1,27 @@
+# IDE
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+*.svs
+*.parcel
+*.tif
+*.tiff
+gdc-client.exe
+
+cache/
+output/
+checkpoints/
+*.log
+
+/preprocessed
+/examples/

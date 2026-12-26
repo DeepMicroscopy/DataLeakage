@@ -1,0 +1,21 @@
+CanineSCC split report
+=======================================================================================
+
+220 slides = 44 samples x 5 scanners (crossed, not nested)
+
+Leakage columns are values shared across the dev/test boundary, as dev_test (train_val mean).
+A rung is behaving when only the axes it declares as crossing are non-zero.
+
+split          unit        bags  folds   test         slide        sample       scanner
+scanner-wise   scanner      220      5     44         0 (0)      44 (2.8)         0 (4)
+
+'!' marks an axis crossing that the rung did not declare -- a bug, not a finding.
+
+scanner-wise: the held-out scanner is test-only; dev mixes the other four in every fold and shares tissue, so the acquisition shift is read at test (gt450 held out)
+  - every one of the 44 test samples also appears in dev on another scanner, so the dev folds are not a generalisation estimate; the acquisition shift is what the gt450 test set measures
+  - 5 dev folds, each carrying 4 scanner(s) in 5 fold(s); the dev scanners are spread across the folds rather than held out one at a time
+  fold 0  train   144 bags / 36 samples   val    32 /  8   val scanners: cs2 8, nz20 8, nz210 8, p1000 8
+  fold 1  train   140 bags / 38 samples   val    36 / 12   val scanners: cs2 9, nz20 9, nz210 9, p1000 9
+  fold 2  train   140 bags / 35 samples   val    36 /  9   val scanners: cs2 9, nz20 9, nz210 9, p1000 9
+  fold 3  train   140 bags / 37 samples   val    36 / 11   val scanners: cs2 9, nz20 9, nz210 9, p1000 9
+  fold 4  train   140 bags / 37 samples   val    36 / 11   val scanners: cs2 9, nz20 9, nz210 9, p1000 9

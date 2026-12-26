@@ -1,0 +1,46 @@
+{
+  "spec": {
+    "name": "scanner-wise",
+    "split_by": "scanner",
+    "k_folds": 5,
+    "seed": 42,
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "held_out_scanner": "gt450",
+    "min_bag_tiles": 8
+  },
+  "summary": "the held-out scanner is test-only; dev mixes the other four in every fold and shares tissue, so the acquisition shift is read at test (gt450 held out)",
+  "crosses": [
+    "slide",
+    "sample",
+    "scanner"
+  ],
+  "cohort_name": "CanineSCC",
+  "created": "2026-09-20T13:51:33",
+  "bags": 220,
+  "slides": 220,
+  "samples": 44,
+  "folds": 5,
+  "test_bags": 44,
+  "leakage": {
+    "slide": {
+      "dev_test": 0,
+      "train_val_mean": 0.0,
+      "train_val_max": 0,
+      "expected": true
+    },
+    "sample": {
+      "dev_test": 44,
+      "train_val_mean": 2.8,
+      "train_val_max": 6,
+      "expected": true
+    },
+    "scanner": {
+      "dev_test": 0,
+      "train_val_mean": 4.0,
+      "train_val_max": 4,
+      "expected": true
+    }
+  },
+  "violations": []
+}

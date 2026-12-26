@@ -1,0 +1,27 @@
+{
+  "spec": {
+    "name": "patient-wise",
+    "split_by": "patient",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "label",
+    "label_by": "label",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "patient",
+    "crosses": [
+      "institution"
+    ],
+    "summary": "partitions are patient-disjoint but still share institutions"
+  },
+  "cohort_name": "NLST",
+  "cohort_hash": "8e23882e05d71a3e",
+  "created": "2026-09-27T11:30:08",
+  "rows": 772,
+  "bags": 772,
+  "slides": 772
+}

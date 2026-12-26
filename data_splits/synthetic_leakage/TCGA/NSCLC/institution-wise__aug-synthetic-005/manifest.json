@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "name": "institution-wise__aug-synthetic-005",
+    "split_by": "institution",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "label_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "institution",
+    "crosses": [],
+    "summary": "partitions share nothing; evaluation sees unseen institutions"
+  },
+  "cohort_name": "TCGA/NSCLC",
+  "cohort_hash": "7c11668ca69d26b4",
+  "created": "2026-10-11T17:52:55",
+  "rows": 893,
+  "bags": 893,
+  "slides": 884,
+  "augmentation": {
+    "base_split": "institution-wise",
+    "aug": "synthetic",
+    "level": 5,
+    "seed": 42,
+    "copied": 9,
+    "removed": 9,
+    "copied_file_ids": [
+      "0cd87478-c165-49a3-a871-f8ab53042656",
+      "2a5c4cb0-c677-4c5b-942d-181d0d51c366",
+      "36f08375-4d1c-47ef-885b-e58910f7732a",
+      "794840f1-0b1d-4cd8-ae6a-adc9a924381e",
+      "86988f31-6d83-454b-badd-89d55db38fe5",
+      "b324a2af-29f0-48ad-8229-e54b87b03e82",
+      "d35d0082-b855-4b75-9ae8-0efee21af19b",
+      "e1c4b4a1-7c62-46ef-b406-d56bca4aa950",
+      "fa11996f-4a2e-4ee3-bca9-d05955ed436b"
+    ],
+    "removed_file_ids": [
+      "1842d3e2-caff-4b04-98b1-c535dc65df19",
+      "1eb31428-6722-48c0-8b10-e21d3740c2b4",
+      "7b5d5572-0613-49d6-9c99-c9d9439246a4",
+      "97dc4a13-09c6-4093-9b3d-becbbdd8944b",
+      "9981a3bc-29aa-425e-b553-64ecfb514b52",
+      "a79c96ab-5f63-41ba-95e8-18d4bfbb998a",
+      "e8209f43-7b2d-4a3d-9148-6666258537d0",
+      "ee790d60-4614-4896-bf1f-204e0ec5fbd7",
+      "f8e5a0da-e46f-4ac9-be5e-ae11327e5a26"
+    ]
+  }
+}

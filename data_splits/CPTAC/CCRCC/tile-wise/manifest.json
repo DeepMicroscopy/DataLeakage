@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "name": "tile-wise",
+    "split_by": "tile",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "tissue",
+    "label_by": "tissue",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "tile",
+    "crosses": [
+      "tile",
+      "slide",
+      "patient",
+      "institution"
+    ],
+    "summary": "one slide is shattered into pseudo-bags, one per partition"
+  },
+  "cohort_name": "CPTAC/CCRCC",
+  "cohort_hash": "c7f1c6d730e943e2",
+  "created": "2026-09-20T14:51:03",
+  "rows": 4692,
+  "bags": 4692,
+  "slides": 782
+}

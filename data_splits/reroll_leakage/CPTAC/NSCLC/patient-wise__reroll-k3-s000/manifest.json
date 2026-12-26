@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "name": "patient-wise__reroll-k3-s000",
+    "split_by": "patient",
+    "k_folds": 3,
+    "seed": 0,
+    "stratify_by": "project_id",
+    "label_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "patient",
+    "crosses": [
+      "institution"
+    ],
+    "summary": "partitions are patient-disjoint but still share institutions"
+  },
+  "cohort_name": "CPTAC/NSCLC",
+  "cohort_hash": "f581b1395c88db32",
+  "created": "2026-11-01T17:29:55",
+  "rows": 1342,
+  "bags": 1342,
+  "slides": 1342,
+  "rerolled_from": "/home/taal7383/Master-Thesis/data_splits/CPTAC/NSCLC/patient-wise",
+  "base_seed": 42,
+  "base_folds": 5
+}

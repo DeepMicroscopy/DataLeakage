@@ -1,0 +1,23 @@
+{
+  "spec": {
+    "name": "case-wise",
+    "split_by": "case",
+    "k_folds": 5,
+    "seed": 42,
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "held_out_scanner": null
+  },
+  "summary": "partitions are ROI-disjoint but still share scanners",
+  "cohort_name": "MIDOG2021",
+  "created": "2026-09-08T09:07:30",
+  "patches": 22516,
+  "cases": 150,
+  "mitoses": 1866,
+  "test_patches": 4490,
+  "shared_cases": {
+    "train_val_mean": 0.0,
+    "train_val_max": 0,
+    "dev_test": 0
+  }
+}

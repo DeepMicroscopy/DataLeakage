@@ -1,0 +1,27 @@
+{
+  "spec": {
+    "name": "slide-wise",
+    "split_by": "slide",
+    "k_folds": 5,
+    "seed": 42,
+    "stratify_by": "project_id",
+    "test_fraction": 0.2,
+    "test_seed": 1234,
+    "test_split_by": null,
+    "min_bag_tiles": 64
+  },
+  "scheme": {
+    "unit": "slide",
+    "crosses": [
+      "patient",
+      "institution"
+    ],
+    "summary": "a patient's other slides land on the far side of the boundary"
+  },
+  "cohort_name": "TCGA/NSCLC",
+  "cohort_hash": "7c11668ca69d26b4",
+  "created": "2026-08-19T13:46:29",
+  "rows": 893,
+  "bags": 893,
+  "slides": 893
+}
